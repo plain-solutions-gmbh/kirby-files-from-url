@@ -4,7 +4,7 @@
     "type": "kirby-plugin",
     "version": "2.1.9",
     "license": "MIT",
-	"homepage": "https://plain-solutions.net/904955",
+	"homepage": "https://plain-solutions.net",
 	"authors": [
 		{
 			"name": "Roman Gsponer",
@@ -16,11 +16,5 @@
 	},
 	"extra": {
 		"title": "Files From Url"
-	},	
-	"funding": [
-		{
-			"type": "PayPal",
-			"url": "https://www.paypal.com/donate/?hosted_button_id=9F58LDZYW763W"
-		}
-	]
+	}
 }
