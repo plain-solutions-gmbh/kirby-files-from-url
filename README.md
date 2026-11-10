@@ -8,6 +8,15 @@ Upload a files (images, video, documents) from url. Direct from the files field.
 
 > WARNING: This Plugin overrides the files field. Don't mix it with other Plugin, that doing the same.
 
+## Compatibility
+
+| Kirby | Plugin version | Branch |
+|-------|----------------|--------|
+| 6     | 3.x | [`kirby-6`](https://github.com/plain-solutions-gmbh/kirby-files-from-url/tree/kirby-6) |
+| 4 / 5 | 2.x | [`main`](https://github.com/plain-solutions-gmbh/kirby-files-from-url/tree/main) |
+
+Composer installs the matching version automatically. For a manual installation, download the branch that fits your Kirby version.
+
 ## Installation
 
 **Manually**

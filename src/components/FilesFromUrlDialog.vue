@@ -1,5 +1,4 @@
 <template>
-  <!-- eslint-disable-next-line attribute-hyphenation -->
   <k-dialog
     v-bind="$props"
     :submit-button="$t('upload')"
@@ -9,9 +8,14 @@
     icon="upload"
     class="k-filesfromurl-dialog"
     @submit="submit"
-    @cancel="close()"
+    @cancel="cancel"
   >
-    <k-url-field v-model="url" theme="field" name="url" :label="$t('url')" />
+    <k-url-field
+      :value="url"
+      :label="$t('url')"
+      name="url"
+      @input="url = $event"
+    />
     <k-box v-if="error" theme="negative" icon="alert" :text="error" />
     <k-box v-if="loading" theme="info" icon="loader" :text="$t('upload')" />
   </k-dialog>
@@ -19,10 +23,11 @@
 
 <script>
 export default {
-  extends: "k-dialog",
+  mixins: ["dialog"],
   props: {
-    endpoint: String
+    endpoint: String,
   },
+  emits: ["uploaded"],
   data() {
     return {
       url: "",
@@ -31,26 +36,22 @@ export default {
     };
   },
   methods: {
-    submit() {
-      //const url = "uploadfromurl";
-
-      const url = this.endpoint + "/uploadfromurl"
-
-
+    async submit() {
       this.loading = true;
       this.error = false;
 
-      this.$api
-        .get(url, { url: this.url })
-        .then((file) => {
-          this.loading = false;
-          this.$emit("uploaded", file);
-          this.close();
-        })
-        .catch((error) => {
-          this.loading = false;
-          this.error = error.message;
-        });
+      try {
+        const file = await this.$panel.api.get(
+          this.endpoint + "/uploadfromurl",
+          { url: this.url }
+        );
+        this.$emit("uploaded", file);
+        this.close();
+      } catch (error) {
+        this.error = error.message;
+      } finally {
+        this.loading = false;
+      }
     },
   },
 };

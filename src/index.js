@@ -3,7 +3,7 @@ import FilesFromUrlDialog from "./components/FilesFromUrlDialog.vue";
 
 window.panel.plugin("plain/filesfromurl", {
   fields: {
-    files: FilesFromUrl,
+    filepicker: FilesFromUrl,
   },
   components: {
     "k-filesfromurl-dialog": FilesFromUrlDialog,
