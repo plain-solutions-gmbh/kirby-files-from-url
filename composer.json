@@ -2,7 +2,7 @@
     "name": "plain/kirby-files-from-url",
     "description": "Upload file from url in files field",
     "type": "kirby-plugin",
-    "version": "3.0.0-beta.1",
+    "version": "3.0.0",
     "license": "MIT",
 	"homepage": "https://plain-solutions.net",
 	"authors": [
