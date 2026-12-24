@@ -2,7 +2,7 @@
     "name": "plain/kirby-files-from-url",
     "description": "Upload file from url in files field",
     "type": "kirby-plugin",
-    "version": "3.0.0",
+    "version": "3.0.1",
     "license": "MIT",
 	"homepage": "https://plain-solutions.net",
 	"authors": [
@@ -13,6 +13,9 @@
 	],
 	"require": {
 		"getkirby/composer-installer": "^1.1"
+	},
+	"conflict": {
+		"getkirby/cms": "<6.0"
 	},
 	"extra": {
 		"title": "Files From Url",
